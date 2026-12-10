@@ -7,7 +7,7 @@ Wiki: <https://end-4.github.io/dots-hyprland-wiki/>
 
 | Aquí | Allá | Cambios |
 |---|---|---|
-| `home/quickshell/.config/quickshell/ii` | `dots/.config/quickshell/ii` | + pestaña propia `modules/ii/sidebarLeft/Agents.qml`, registrada en `SidebarLeftContent.qml` |
+| `home/quickshell/.config/quickshell/ii` | `dots/.config/quickshell/ii` | + pestaña propia `modules/ii/sidebarLeft/Agents.qml`; quitado el chat de IA (`AiChat.qml`, `aiChat/`) y `policies.ai = 0` |
 | `home/hypr/.config/hypr/hyprland`, `hyprland.lua`, `hyprlock*`, `hypridle.conf` | `dots/.config/hypr` | sin cambios |
 | `home/hypr/.config/hypr/custom` | `dots/.config/hypr/custom` | mis ajustes: teclado us/latam, sombras, Claude Code flotante, iio-hyprland, selector de tema |
 | `home/matugen`, `fuzzel`, `wlogout`, `kvantum`, `fontconfig`, `portal`, `kde-material-you-colors`, `flags` | `dots/.config/...` | sin cambios |
