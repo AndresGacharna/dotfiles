@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# sensor-keepalive — mantiene despierto el acelerómetro (BMA250E por I2C-HID en el controlador
+# AMDI0010) para que la pantalla gire sola al doblar el PC.
+# Síntoma: sin esto, en reposo los avisos del sensor se pierden y solo gira con un video sonando.
+# Costo: una lectura de sysfs por segundo, sin lanzar procesos (builtin `read`).
+dev=$(grep -l '^accel_3d$' /sys/bus/iio/devices/iio:device*/name 2>/dev/null | head -1)
+[[ -n "$dev" ]] || { echo "sin acelerómetro" >&2; exit 0; }
+raw="$(dirname "$dev")/in_accel_x_raw"
+while :; do
+    read -r _ < "$raw" 2>/dev/null || true
+    sleep 1
+done

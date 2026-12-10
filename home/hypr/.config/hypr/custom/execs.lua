@@ -5,4 +5,6 @@
 hl.on("hyprland.start", function ()
     -- Auto-rotate screen + touch input based on accelerometer (iio-hyprland)
     hl.exec_cmd("$HOME/.local/bin/iio-hyprland eDP-1")
+    -- El sensor se "duerme" en reposo y la pantalla no gira: lo leemos 1 vez/seg (ver el script)
+    hl.exec_cmd("$HOME/.local/bin/sensor-keepalive")
 end)
