@@ -2,7 +2,7 @@
 -- The file name is for the sake of organization and does not matter
 -- See the corresponding files in ~/.config/hypr/hyprland for examples
 
--- Claude Code en ~ (ventana en mosaico, como Super + Enter)
+-- Claude Code en ~ (se abre maximizado, ver rules.lua)
 hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd("$HOME/.local/bin/ia-term claude"), { description = "App: Claude Code" })
 
 -- Selector de tema (catppuccin | aetha | material)

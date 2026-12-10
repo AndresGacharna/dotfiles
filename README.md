@@ -26,7 +26,7 @@ O con **Super + Alt + T** (selector en fuzzel). Es liviano: no deja nada corrien
 ## Agentes de IA
 
 La barra lateral izquierda (**Super + A**) abre en su primera pestaña, **Agentes**:
-**Claude Code**, **Antigravity** (`agy`) y **OpenCode**, cada uno en una kitty (en mosaico, como Super + Enter) dentro de la carpeta que elijas (`~`, `~/dotfiles` o tus repos recientes de `~/repos`).
+**Claude Code**, **Antigravity** (`agy`) y **OpenCode**, cada uno en una kitty maximizada (como Super + D) dentro de la carpeta que elijas (`~`, `~/dotfiles` o tus repos recientes de `~/repos`).
 "Continuar la última sesión" les pasa `--continue`. Al salir del agente queda fish abierto en esa carpeta.
 
 - Desde la terminal: `ia-term claude ~/repos/myprojects/tesloshop --continue`
