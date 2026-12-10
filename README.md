@@ -71,7 +71,8 @@ Viniendo de la instalación de end-4, una sola vez: `~/dotfiles/packages/migrate
 
 ## Táctil
 
-- **Botón ⌨ en la barra** (o **Super + K**): abre el teclado en pantalla. El 📌 del teclado lo fija y las ventanas se acomodan encima.
+- **Botón ⌨ en la barra** (o **Super + K**): abre el teclado en pantalla. El 📌 lo fija y las ventanas se acomodan encima.
+- El botón **US/LA** del teclado cambia el idioma (inglés ↔ latinoamericano con ñ) en todos los teclados a la vez (`kb-switch`). El teclado en pantalla dibuja las letras del idioma activo.
 - En pantallas bajas (modo compacto) las teclas miden 36 px y la barra de arriba 36 px, para que quepa todo.
 
 ## Sistema (swap)

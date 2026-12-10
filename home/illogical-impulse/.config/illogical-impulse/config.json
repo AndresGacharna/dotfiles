@@ -54,7 +54,7 @@
             "title": "Google Sans Flex"
         },
         "palette": {
-            "accentColor": "#c6a0f6",
+            "accentColor": "",
             "type": "auto"
         },
         "transparency": {
@@ -104,7 +104,7 @@
             "workspaceZoom": 1.07
         },
         "thumbnailPath": "",
-        "wallpaperPath": "/home/zedrak/Pictures/Wallpapers/thumb-1920-1363709.png",
+        "wallpaperPath": "/home/zedrak/Pictures/Wallpapers/catppuccin/tropic_island_night.jpg",
         "widgets": {
             "clock": {
                 "cookie": {
@@ -143,8 +143,8 @@
                 "showOnlyWhenLocked": false,
                 "style": "digital",
                 "styleLocked": "digital",
-                "x": 875.97265625,
-                "y": 459.23046875
+                "x": 986.22265625,
+                "y": 51.76171875
             },
             "weather": {
                 "enable": false,
@@ -335,7 +335,7 @@
         "timeout": 1000
     },
     "osk": {
-        "layout": "Spanish",
+        "layout": "English (US)",
         "pinnedOnStartup": false
     },
     "overlay": {

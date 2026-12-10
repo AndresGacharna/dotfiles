@@ -99,6 +99,16 @@ Scope { // Scope
                                 color: root.pinned ? Appearance.m3colors.m3onPrimary : Appearance.colors.colOnLayer0
                             }
                         }
+                        OskControlButton { // Propio: cambiar idioma (us <-> latam) en todos los teclados
+                            onClicked: () => Quickshell.execDetached([`${Directories.home.replace("file://", "")}/.local/bin/kb-switch`])
+                            contentItem: StyledText {
+                                horizontalAlignment: Text.AlignHCenter
+                                text: oskContent.currentLayout?.name_short ?? "?"
+                                font.pixelSize: Appearance.font.pixelSize.small
+                                font.weight: Font.DemiBold
+                                color: Appearance.colors.colOnLayer0
+                            }
+                        }
                         OskControlButton {
                             onClicked: () => {
                                 oskRoot.hide()

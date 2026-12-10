@@ -310,3 +310,31 @@ const byName = {
         ]
     }
 }
+
+// --- Propio (~/dotfiles): Latinoamericano (xkb "latam"), derivado del US cambiando solo las
+// etiquetas por keycode. Los keycodes son los mismos; la letra la pone el idioma activo de Hyprland.
+// "´" es tecla muerta: ´ + vocal = vocal con tilde.
+function makeLatam(usLayout) {
+    const la = JSON.parse(JSON.stringify(usLayout));
+    la.name_short = "LA";
+    la.description = "QWERTY - Latinoamericano";
+    la.comment = "Igual al teclado físico en latam";
+    const labels = {
+        41: ["|", "°"], 3: ["2", '"'], 7: ["6", "&"], 8: ["7", "/"], 9: ["8", "("], 10: ["9", ")"],
+        11: ["0", "="], 12: ["'", "?"], 13: ["¿", "¡"],
+        26: ["´", "¨"], 27: ["+", "*"], 43: ["}", "]"],
+        39: ["ñ", "Ñ"], 40: ["{", "["],
+        51: [",", ";"], 52: [".", ":"], 53: ["-", "_"],
+    };
+    for (let r = 0; r < la.keys.length; r++) {
+        for (let c = 0; c < la.keys[r].length; c++) {
+            const key = la.keys[r][c];
+            const l = labels[key.keycode];
+            if (l && key.keytype === "normal" && key.label.length === 1) {
+                key.label = l[0];
+                key.labelShift = l[1];
+            }
+        }
+    }
+    return la;
+}

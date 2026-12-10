@@ -1,13 +1,21 @@
 import qs.modules.common
+import qs.services
 import "layouts.js" as Layouts
 import QtQuick
 import QtQuick.Layouts
 
 Item {
     id: root    
-    property var layouts: Layouts.byName
-    property var activeLayoutName: (layouts.hasOwnProperty(Config.options?.osk.layout)) 
-        ? Config.options?.osk.layout 
+    // Propio: + Latinoamericano (layouts.js: makeLatam)
+    property var layouts: {
+        const all = Object.assign({}, Layouts.byName);
+        all["Latinoamericano"] = Layouts.makeLatam(Layouts.byName["English (US)"]);
+        return all;
+    }
+    // Propio: sigue el idioma activo de Hyprland (us,latam); si no, el de la config
+    readonly property bool systemIsLatam: /latam|Latin American/.test(HyprlandXkb.currentLayoutCode + " " + HyprlandXkb.currentLayoutName)
+    property var activeLayoutName: systemIsLatam ? "Latinoamericano"
+        : (layouts.hasOwnProperty(Config.options?.osk.layout)) ? Config.options?.osk.layout
         : Layouts.defaultLayout
     property var currentLayout: layouts[activeLayoutName]
 

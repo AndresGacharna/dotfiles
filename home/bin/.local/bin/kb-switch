@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# kb-switch — pasa al siguiente idioma de teclado (us <-> latam) en TODOS los teclados a la vez.
+# (hyprctl switchxkblayout all next los desincroniza cuando el teclado virtual del OSK es el principal)
+set -euo pipefail
+dev=$(hyprctl devices -j)
+idx=$(jq '[.keyboards[] | select(.main)][0].active_layout_index' <<<"$dev")
+n=$(jq -r '[.keyboards[] | select(.main)][0].layout' <<<"$dev" | tr ',' '\n' | wc -l)
+hyprctl switchxkblayout all $(( (idx + 1) % n )) >/dev/null
