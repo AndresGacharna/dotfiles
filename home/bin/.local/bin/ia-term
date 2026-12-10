@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# ia-term — abre un agente de IA en una kitty flotante (clase ia-term).
+#   ia-term <claude|agy|opencode> [carpeta] [--continue]
+#   ia-term --dirs      lista carpetas de proyectos (para la pestaña Agentes de la barra lateral)
+set -euo pipefail
+
+if [[ "${1:-}" == "--dirs" ]]; then
+    printf '%s\n' "$HOME"
+    [[ -d "$HOME/dotfiles" ]] && printf '%s\n' "$HOME/dotfiles"
+    # Repos git en ~/repos y ~/Projects (hasta 3 niveles), los más recientes primero
+    find "$HOME/repos" "$HOME/Projects" -mindepth 2 -maxdepth 4 -name .git -type d -printf '%T@ %h\n' 2>/dev/null \
+        | sort -rn | cut -d' ' -f2- | head -12
+    exit 0
+fi
+
+agent="${1:?uso: ia-term <claude|agy|opencode> [carpeta] [--continue]}"
+dir="${2:-$HOME}"; [[ -d "$dir" ]] || dir="$HOME"
+cont="${3:-}"
+
+# La sesión de Hyprland puede no tener ~/.local/bin en el PATH
+export PATH="$HOME/.local/bin:$PATH"
+case "$agent" in
+    claude|agy|opencode) cmd="$agent" ;;
+    *) echo "agente desconocido: $agent" >&2; exit 1 ;;
+esac
+command -v "$cmd" >/dev/null || { notify-send -a "Agentes" "No encuentro $cmd" "Instálalo o revisa el PATH"; exit 1; }
+[[ "$cont" == "--continue" ]] && cmd="$cmd --continue"
+
+# Al salir del agente queda fish abierto en la carpeta del proyecto
+export IA_TERM=1   # fish no muestra fastfetch en estas terminales
+exec kitty --class ia-term --title "$agent · ${dir/#$HOME/~}" -d "$dir" fish -C "$cmd"

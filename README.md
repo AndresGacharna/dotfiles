@@ -23,6 +23,16 @@ theme              # ver el actual
 
 O con **Super + Alt + T** (selector en fuzzel). Es liviano: no deja nada corriendo, solo reescribe la config y recarga.
 
+## Agentes de IA
+
+La barra lateral izquierda (**Super + A**) abre en su primera pestaña, **Agentes**:
+**Claude Code**, **Antigravity** (`agy`) y **OpenCode**, cada uno en una kitty flotante dentro de la carpeta que elijas (`~`, `~/dotfiles` o tus repos recientes de `~/repos`).
+"Continuar la última sesión" les pasa `--continue`. Al salir del agente queda fish abierto en esa carpeta.
+
+- Desde la terminal: `ia-term claude ~/repos/myprojects/tesloshop --continue`
+- **Super + Alt + C** abre Claude Code en `~`.
+- Panel: `home/quickshell/.config/quickshell/ii/modules/ii/sidebarLeft/Agents.qml`. Lanzador: `home/bin/.local/bin/ia-term`.
+
 ## Ligero
 
 Pensado para un Ryzen 3 3200U con 6 GB de RAM:
@@ -43,7 +53,7 @@ Fuente: **FiraCode Nerd Font** en la terminal y el texto monoespaciado, igual qu
 | `kitty`, `fish`, `starship` | Terminal, shell y prompt; atajos portados del perfil de PowerShell (`ayuda` los lista) |
 | `fastfetch` | Bienvenida con el logo de AETHA en Braille |
 | `matugen`, `fuzzel`, `wlogout`, `kvantum`, `fontconfig`, `portal`, `kde-material-you-colors`, `flags`, `icons` | Tema de apps y utilidades |
-| `bin` | Comando `theme` |
+| `bin` | Comandos `theme` e `ia-term` |
 
 `packages/` tiene la lista de paquetes (`pacman.txt`, `aur.txt`) y los PKGBUILD que compilan algo (Quickshell fijado a un commit, MicroTeX y el cursor Bibata).
 

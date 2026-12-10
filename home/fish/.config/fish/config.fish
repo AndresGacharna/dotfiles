@@ -16,7 +16,7 @@ if status is-interactive
     type -q zoxide; and zoxide init fish | source
 
     # Bienvenida con el logo de AETHA (solo en terminales gráficas, no en la TTY)
-    if test "$TERM" != "linux"; and type -q fastfetch
+    if test "$TERM" != "linux"; and not set -q IA_TERM; and type -q fastfetch
         fastfetch
     end
 
