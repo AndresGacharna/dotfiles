@@ -75,7 +75,7 @@ Viniendo de la instalación de end-4, una sola vez: `~/dotfiles/packages/migrate
 - El botón **US/LA** del teclado cambia el idioma (inglés ↔ latinoamericano con ñ) en todos los teclados a la vez (`kb-switch`). El teclado en pantalla dibuja las letras del idioma activo.
 - En pantallas bajas (modo compacto) las teclas miden 36 px y la barra de arriba 36 px, para que quepa todo.
 
-## Sistema (swap)
+## Sistema (swap y batería)
 
 `system/` tiene la config que va fuera de `~` (necesita sudo):
 
@@ -87,6 +87,7 @@ Viniendo de la instalación de end-4, una sola vez: `~/dotfiles/packages/migrate
 - `swappiness = 180` y los ajustes de la ArchWiki para zram.
 - **zswap apagado** (con zram comprime dos veces lo mismo).
 - La partición swap del disco queda de respaldo, con prioridad baja.
+- **TLP** (`etc/tlp.d/01-dotfiles.conf`): sin turbo en batería, ahorro en PCIe/Wi-Fi/USB/audio, y Bluetooth apagado en batería si no hay nada conectado. El umbral de carga lo sigue manejando el modo conservación de Lenovo.
 
 ## Guardar cambios
 

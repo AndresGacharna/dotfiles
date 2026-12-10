@@ -13,5 +13,7 @@ fuzzel glib2 imagemagick songrec translate-shell libqalculate hyprshot slurp swa
 clang uv gtk4 libadwaita libsoup3 libportal-gtk4 gobject-introspection tinyxml2 gtkmm3 cairomm
 # --- Terminal y tema
 fish kitty starship eza fastfetch zoxide matugen fontconfig ttf-jetbrains-mono-nerd ttf-firacode-nerd
+# --- Batería
+tlp tlp-rdw
 # --- Utilidades
 stow jq go-yq bc curl wget ripgrep rsync cmake xdg-user-dirs
