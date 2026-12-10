@@ -61,10 +61,37 @@ if status is-interactive
     alias docs 'cd ~/Documents'
     alias dots 'cd ~/dotfiles'
 
-    function ayuda -d "lista los atajos de esta config"
-        echo "git:     gs ga gp gpush gpull gcl  gcom <msg>  lazyg <msg>"
-        echo "archivos: ll la mkcd <dir> ff <nombre> docs dots  z <dir>"
-        echo "procesos: k9 <nombre>"
-        echo "dotfiles: ~/dotfiles/sync.sh [\"mensaje\"]"
+    # Guardar la configuración en GitHub (igual que ~/dotfiles/sync.sh)
+    function guardar -d "sube tus cambios de configuración a GitHub"
+        ~/dotfiles/sync.sh $argv
+    end
+
+    function ayuda -d "notas rápidas de esta config"
+        set -l t (set_color -o c6a0f6); set -l n (set_color normal); set -l g (set_color 8087a2)
+        echo
+        echo $t"── Mantener el PC ─────────────────────────────"$n
+        echo "  actualizar            programas al día (Arch + AUR + Quickshell)"
+        echo "                        $g""al final te dice si hay que reiniciar$n"
+        echo "  guardar \"lo que hice\"  sube TU configuración a GitHub"
+        echo "                        $g""úsalo después de cambiar colores, atajos, barra...$n"
+        echo "  $g""actualizar = internet → tu PC   ·   guardar = tu PC → GitHub$n"
+        echo
+        echo $t"── Apariencia y batería ───────────────────────"$n
+        echo "  theme catppuccin|aetha|material    (o Super+Alt+T)"
+        echo "  battery-conservation 100|60        (o toca la batería en la barra)"
+        echo
+        echo $t"── Apps y voz ─────────────────────────────────"$n
+        echo "  ia-term claude|agy|opencode [carpeta]   (o Super+A → Agentes)"
+        echo "  dictado                                 (o 🎤 en el teclado en pantalla)"
+        echo
+        echo $t"── Atajos útiles ──────────────────────────────"$n
+        echo "  Super+Enter terminal · Super+A panel izq. · Super+N panel der."
+        echo "  Super+K teclado · Super+D maximizar · Super+F pantalla completa"
+        echo "  Super+S espacio especial · Ctrl+Super+T fondos · Ctrl+Super+R recargar barra"
+        echo
+        echo $t"── Terminal ───────────────────────────────────"$n
+        echo "  git: gs ga gp gpull gcl  gcom \"msg\"  lazyg \"msg\""
+        echo "  archivos: ll la mkcd ff docs dots  z <carpeta>   ·   procesos: k9 <nombre>"
+        echo
     end
 end

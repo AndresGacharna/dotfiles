@@ -147,7 +147,7 @@ Como son symlinks, edita tus archivos de siempre (`~/.config/...`) y luego:
 ~/dotfiles/sync.sh "lo que cambié"
 ```
 
-Hace commit y push. Sin mensaje pone la fecha.
+Hace commit y push. Sin mensaje pone la fecha. Atajo en fish: `guardar "lo que cambié"`. Notas rápidas de todo: `ayuda`.
 
 ## Cambiar el logo
 
