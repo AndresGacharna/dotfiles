@@ -8,10 +8,17 @@ hl.config({
     }
 })
 
--- Ligero (Ryzen 3 3200U / Vega 3): sin blur ni sombras, que son lo que más GPU gasta
+-- Punto medio (Ryzen 3 3200U / Vega 3): blur con xray (solo difumina el fondo y lo
+-- guarda en caché) y 2 pasadas en vez de 3. Sin sombras, que se ven poco y cuestan.
 hl.config({
     decoration = {
-        blur = { enabled = false },
+        blur = {
+            enabled = true,
+            xray = true,
+            new_optimizations = true,
+            passes = 2,
+            size = 8,
+        },
         shadow = { enabled = false },
     }
 })

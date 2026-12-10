@@ -27,8 +27,8 @@ O con **Super + Alt + T** (selector en fuzzel). Es liviano: no deja nada corrien
 
 Pensado para un Ryzen 3 3200U con 6 GB de RAM:
 
-- Hyprland sin blur ni sombras (`hypr/custom/general.lua`).
-- Quickshell sin transparencias ni parallax del fondo.
+- Hyprland con blur ligero: `xray` (solo difumina el fondo y lo cachea), 2 pasadas, sin sombras (`hypr/custom/general.lua`).
+- Quickshell con transparencias, pero sin parallax del fondo.
 - En los temas fijos no corre matugen ni `kde-material-you-colors`, ni al cambiar el fondo.
 
 Fuente: **FiraCode Nerd Font** en la terminal y el texto monoespaciado, igual que en Windows. La interfaz sigue con Google Sans Flex.
