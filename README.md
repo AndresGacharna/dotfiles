@@ -131,6 +131,14 @@ Modos nativos del firmware (`/sys/class/power_supply/BAT1/charge_types`), sin pr
 
 El firmware no permite otros topes (como 80 %).
 
+## Actualizar el PC
+
+```sh
+actualizar
+```
+
+Hace `yay -Syu` (oficiales + AUR), recompila Quickshell si el Qt nuevo lo dejó incompatible (con el PKGBUILD de `packages/pkgbuilds/quickshell-git`) y al final dice si hay que reiniciar (kernel nuevo) o recargar la barra (**Ctrl + Super + R**). Mejor con el cargador conectado.
+
 ## Guardar cambios
 
 Como son symlinks, edita tus archivos de siempre (`~/.config/...`) y luego:

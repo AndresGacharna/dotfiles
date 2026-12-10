@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# actualizar — actualiza todo el PC en orden:
+#   1. paquetes oficiales + AUR (yay -Syu)
+#   2. recompila Quickshell si quedó incompatible con el Qt nuevo (PKGBUILD propio en ~/dotfiles)
+#   3. avisa si hay que reiniciar (kernel nuevo) o recargar la barra
+# Uso: actualizar            (pide la contraseña cuando la necesita)
+set -euo pipefail
+
+DOT="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # raíz de ~/dotfiles
+QS_PKGBUILD="$DOT/packages/pkgbuilds/quickshell-git"
+b() { printf '\n\033[1;35m==> %s\033[0m\n' "$*"; }   # títulos en lila
+
+# 0. Batería: compilar Quickshell tarda y gasta bastante
+ac=$(cat /sys/class/power_supply/AC*/online 2>/dev/null | head -1 || echo 1)
+if [[ "$ac" != 1 ]]; then
+    read -rp "Estás con batería. ¿Seguir igual? [s/N] " r
+    [[ "$r" =~ ^[sS]$ ]] || exit 0
+fi
+
+# 1. Paquetes
+b "Actualizando paquetes (oficiales + AUR)"
+yay -Syu
+
+# 2. Quickshell vs Qt
+b "Revisando Quickshell"
+qs_rebuilt=0
+if quickshell --private-check-compat >/dev/null 2>&1; then
+    echo "Quickshell es compatible con el Qt instalado."
+else
+    echo "Quickshell quedó incompatible con el Qt nuevo: hay que recompilarlo (10-20 min)."
+    (cd "$QS_PKGBUILD" && makepkg -si --noconfirm --needed --cleanbuild)
+    if quickshell --private-check-compat >/dev/null 2>&1; then
+        echo "Quickshell recompilado y compatible."
+        qs_rebuilt=1
+    else
+        echo "Ojo: Quickshell sigue incompatible; revisa el mensaje de makepkg." >&2
+    fi
+fi
+
+# 3. ¿Reiniciar?
+b "Resumen"
+running=$(uname -r)
+if [[ ! -d "/usr/lib/modules/$running" ]]; then
+    echo "• Se actualizó el kernel: REINICIA el PC para usarlo."
+elif (( qs_rebuilt )); then
+    echo "• Recarga la barra con Ctrl + Super + R para usar el Quickshell nuevo."
+else
+    echo "• Todo al día. No hace falta reiniciar."
+fi
+command -v notify-send >/dev/null && notify-send -a "Actualizar" "Actualización terminada" "Revisa la terminal para ver si hay que reiniciar." || true
