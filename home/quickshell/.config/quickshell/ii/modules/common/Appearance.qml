@@ -385,7 +385,7 @@ Singleton {
     }
 
     sizes: QtObject {
-        property real baseBarHeight: 40
+        property real baseBarHeight: compact ? 36 : 40 // propio: barra más baja en pantallas chicas
         property real barHeight: Config.options.bar.cornerStyle === 1 ? 
             (baseBarHeight + root.sizes.hyprlandGapsOut * 2) : baseBarHeight
         property real barCenterSideModuleWidth: Config.options?.bar.verbose ? 360 : 140
@@ -411,6 +411,7 @@ Singleton {
         property real sidebarBottomGroupHeight: compact ? 312 : 350
         property real calendarDaySize: compact ? 32 : 38
         property real placeholderIconSize: compact ? 40 : 56
+        property real oskKeySize: compact ? 36 : 45 // teclado en pantalla
         property real sidebarWidthExtended: 750
         property real baseVerticalBarWidth: 46
         property real verticalBarWidth: Config.options.bar.cornerStyle === 1 ? 

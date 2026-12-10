@@ -189,7 +189,7 @@
         "utilButtons": {
             "showColorPicker": true,
             "showDarkModeToggle": false,
-            "showKeyboardToggle": false,
+            "showKeyboardToggle": true,
             "showMicToggle": true,
             "showPerformanceProfileToggle": false,
             "showScreenRecord": true,

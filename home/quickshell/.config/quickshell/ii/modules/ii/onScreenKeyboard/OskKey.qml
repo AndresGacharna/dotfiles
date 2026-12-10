@@ -15,8 +15,8 @@ RippleButton {
     property bool isShift: Ydotool.shiftKeys.includes(keycode)
     property bool isBackspace: (key.toLowerCase() == "backspace")
     property bool isEnter: (key.toLowerCase() == "enter" || key.toLowerCase() == "return")
-    property real baseWidth: 45
-    property real baseHeight: 45
+    property real baseWidth: Appearance.sizes.oskKeySize
+    property real baseHeight: Appearance.sizes.oskKeySize
     property var widthMultiplier: ({
         "normal": 1,
         "fn": 1,

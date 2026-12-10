@@ -69,6 +69,24 @@ git clone https://github.com/AndresGacharna/dotfiles ~/dotfiles
 
 Viniendo de la instalación de end-4, una sola vez: `~/dotfiles/packages/migrate-from-end4.sh` quita los metapaquetes `illogical-impulse-*` sin desinstalar lo que usan.
 
+## Táctil
+
+- **Botón ⌨ en la barra** (o **Super + K**): abre el teclado en pantalla. El 📌 del teclado lo fija y las ventanas se acomodan encima.
+- En pantallas bajas (modo compacto) las teclas miden 36 px y la barra de arriba 36 px, para que quepa todo.
+
+## Sistema (swap)
+
+`system/` tiene la config que va fuera de `~` (necesita sudo):
+
+```sh
+~/dotfiles/system/install-system.sh
+```
+
+- **zram** del tamaño de la RAM (comprimido con zstd, ocupa ~1/3 real).
+- `swappiness = 180` y los ajustes de la ArchWiki para zram.
+- **zswap apagado** (con zram comprime dos veces lo mismo).
+- La partición swap del disco queda de respaldo, con prioridad baja.
+
 ## Guardar cambios
 
 Como son symlinks, edita tus archivos de siempre (`~/.config/...`) y luego:
