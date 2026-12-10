@@ -388,7 +388,7 @@ Singleton {
         property real baseBarHeight: compact ? 36 : 40 // propio: barra más baja en pantallas chicas
         property real barHeight: Config.options.bar.cornerStyle === 1 ? 
             (baseBarHeight + root.sizes.hyprlandGapsOut * 2) : baseBarHeight
-        property real barCenterSideModuleWidth: Config.options?.bar.verbose ? 360 : 140
+        property real barCenterSideModuleWidth: Config.options?.bar.verbose ? (compact ? 280 : 360) : 140 // propio: más angosto en compacto
         property real barCenterSideModuleWidthShortened: 280
         property real barCenterSideModuleWidthHellaShortened: 190
         property real barShortenScreenWidthThreshold: 1200 // Shorten if screen width is at most this value

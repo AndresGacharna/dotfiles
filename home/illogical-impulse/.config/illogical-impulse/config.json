@@ -143,8 +143,8 @@
                 "showOnlyWhenLocked": false,
                 "style": "digital",
                 "styleLocked": "digital",
-                "x": 986.22265625,
-                "y": 51.76171875
+                "x": 60.12109375,
+                "y": 173.95703125
             },
             "weather": {
                 "enable": false,
@@ -180,20 +180,19 @@
             "memoryWarningThreshold": 95,
             "swapWarningThreshold": 85
         },
-        "screenList": [
-        ],
+        "screenList": [],
         "showBackground": true,
         "tooltips": {
             "clickToShow": false
         },
         "topLeftIcon": "spark",
         "utilButtons": {
-            "showColorPicker": true,
+            "showColorPicker": false,
             "showDarkModeToggle": false,
             "showKeyboardToggle": true,
-            "showMicToggle": true,
+            "showMicToggle": false,
             "showPerformanceProfileToggle": false,
-            "showScreenRecord": true,
+            "showScreenRecord": false,
             "showScreenSnip": true
         },
         "verbose": true,
@@ -214,7 +213,7 @@
             ],
             "showAppIcons": true,
             "showNumberDelay": 300,
-            "shown": 10,
+            "shown": 5,
             "useNerdFont": false
         }
     },
@@ -251,8 +250,7 @@
         "height": 60,
         "hoverRegionHeight": 2,
         "hoverToReveal": true,
-        "ignoredAppRegexes": [
-        ],
+        "ignoredAppRegexes": [],
         "monochromeIcons": true,
         "pinnedApps": [
             "org.kde.dolphin",
@@ -337,7 +335,7 @@
         "timeout": 1000
     },
     "osk": {
-        "layout": "English (US)",
+        "layout": "Spanish",
         "pinnedOnStartup": false
     },
     "overlay": {
