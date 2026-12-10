@@ -17,3 +17,11 @@ home/illogical-impulse/.config/illogical-impulse/config.json.*
 home/illogical-impulse/.config/illogical-impulse/installed_*
 __pycache__/
 *.bak
+
+# Compilación de los PKGBUILD (makepkg): fuentes, paquetes y repos clonados
+packages/pkgbuilds/*/src/
+packages/pkgbuilds/*/pkg/
+packages/pkgbuilds/*/*.pkg.tar.zst
+packages/pkgbuilds/*/*.tar.xz
+packages/pkgbuilds/quickshell-git/quickshell/
+packages/pkgbuilds/microtex-git/MicroTeX/
