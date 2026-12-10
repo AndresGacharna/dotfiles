@@ -119,7 +119,17 @@ Viniendo de la instalación de end-4, una sola vez: `~/dotfiles/packages/migrate
 
 No necesitan sudo. Al arrancar el PC queda en **100 %** (servicio `battery-conservation-default`). TLP no toca este ajuste.
 
-**En la barra:** tocar la batería alterna **100 % ↔ 80 %**; con tope activo aparece un 🛡 junto a la batería. Desde la terminal: `battery-conservation [100|80|60|toggle|status]`. El firmware solo trae el modo ~60 %, así que el tope de 80 % se simula: `battery-conservation watch` (arranca con Hyprland) activa la conservación al llegar a 80 % y la apaga bajo 75 %.
+**En la barra:** tocar la batería alterna **100 % ↔ 60 %** (con 60 % aparece un 🛡 junto a la batería). Desde la terminal: `battery-conservation [100|60|toggle|status]`.
+
+Modos nativos del firmware (`/sys/class/power_supply/BAT1/charge_types`), sin procesos extra:
+
+| Modo | Qué hace | Cuándo |
+|---|---|---|
+| `Fast` | Carga rápida: más corriente, carga antes pero calienta y desgasta más | Apuro antes de salir (necesita root) |
+| `Standard` | Carga normal hasta 100 % | Uso diario con batería |
+| `Long_Life` | Conservación: se detiene en ~60 % | Si pasas el día enchufado |
+
+El firmware no permite otros topes (como 80 %).
 
 ## Guardar cambios
 

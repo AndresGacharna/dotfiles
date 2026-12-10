@@ -20,7 +20,7 @@ MouseArea {
 
     hoverEnabled: !Config.options.bar.tooltips.clickToShow
 
-    // --- Propio: tope de carga (100 / 80 / 60, ver battery-conservation). Tocar alterna 100 <-> 80. ---
+    // --- Propio: modo de carga nativo (100 = Standard, 60 = Long_Life). Tocar alterna 100 <-> 60. ---
     property string batteryMode: "100"
     readonly property bool conservation: batteryMode !== "100"
     readonly property string conservationCmd: `${Directories.home.replace("file://", "")}/.local/bin/battery-conservation`
@@ -36,7 +36,7 @@ MouseArea {
     }
     onClicked: {
         Quickshell.execDetached([root.conservationCmd, "toggle"]);
-        root.batteryMode = root.batteryMode === "100" ? "80" : "100";
+        root.batteryMode = root.batteryMode === "100" ? "60" : "100";
         conservationTimer.restart();
     }
 

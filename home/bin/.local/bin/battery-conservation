@@ -1,61 +1,26 @@
 #!/usr/bin/env bash
-# battery-conservation — tope de carga para Lenovo IdeaPad.
-#   battery-conservation 100      carga completa
-#   battery-conservation 80       tope en 80 % (simulado: ver abajo)
-#   battery-conservation 60       modo conservación de fábrica (~60 %)
-#   battery-conservation toggle   alterna 100 <-> 80  (lo usa tocar la batería en la barra)
-#   battery-conservation status   muestra el modo:  "100", "80" o "60" + descripción
-#   battery-conservation watch    vigila el tope de 80 % (arranca con Hyprland)
-#
-# El firmware solo trae "conservación" (~60 %). El tope de 80 % se simula: al llegar a 80 %
-# se activa la conservación (deja de cargar y se mantiene con el cargador) y bajo 75 % se apaga.
-# `watch` revisa una vez por minuto con lecturas de sysfs (sin lanzar procesos).
+# battery-conservation — modo de carga nativo del firmware Lenovo IdeaPad (sin procesos extra).
+#   battery-conservation 100      Standard: carga normal hasta 100 %
+#   battery-conservation 60       Long_Life: conservación, se detiene en ~60 % (cuida la batería)
+#   battery-conservation toggle   alterna 100 <-> 60   (lo usa tocar la batería en la barra)
+#   battery-conservation status   muestra el modo: "100 ..." o "60 ..."
+# El firmware no permite otros topes (como 80 %): solo Fast / Standard / Long_Life
+# (/sys/class/power_supply/BAT*/charge_types). Fast (carga rápida) necesita root.
 # No pide sudo: el servicio battery-conservation-default (~/repos/myscripts/battery-conservation)
 # deja conservation_mode escribible para el grupo wheel en cada arranque.
 set -euo pipefail
-
-STATE="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/battery-mode"
 f=$(ls /sys/bus/platform/drivers/ideapad_acpi/*/conservation_mode 2>/dev/null | head -1)
-cap_file=$(ls /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -1)
-[[ -n "$f" && -n "$cap_file" ]] || { echo "No hay modo conservación (driver ideapad_acpi)" >&2; exit 1; }
-
-mode() { cat "$STATE" 2>/dev/null || echo 100; }
-set_cons() { # 0|1
-    local cur; read -r cur < "$f"
-    [[ "$cur" == "$1" ]] || echo "$1" > "$f" 2>/dev/null || { echo "Sin permiso para $f" >&2; return 1; }
-}
-apply() { # aplica el modo actual una vez
-    local cap; read -r cap < "$cap_file"
-    case "$(mode)" in
-        100) set_cons 0 ;;
-        60)  set_cons 1 ;;
-        80)  if (( cap >= 80 )); then set_cons 1; elif (( cap <= 75 )); then set_cons 0; fi ;;
-    esac
-}
-describe() {
-    case "$1" in
-        100) echo "100 carga completa" ;;
-        80)  echo "80 tope en 80 %" ;;
-        60)  echo "60 conservación (~60 %)" ;;
-    esac
-}
-set_mode() {
-    mkdir -p "$(dirname "$STATE")"; echo "$1" > "$STATE"; apply
-    local msg="Batería: $(describe "$1" | cut -d' ' -f2-)"
-    echo "$msg"
-    command -v notify-send >/dev/null && notify-send -a "Batería" -h string:x-canonical-private-synchronous:batcons "$msg" || true
-}
-
+[[ -n "$f" ]] || { echo "No hay modo conservación (driver ideapad_acpi)" >&2; exit 1; }
+read -r cur < "$f"
+describe() { [[ $1 == 1 ]] && echo "60 conservación (~60 %)" || echo "100 carga completa"; }
 case "${1:-toggle}" in
-    100|80|60) set_mode "$1" ;;
-    on)  set_mode 80 ;;          # compatibilidad
-    off) set_mode 100 ;;
-    toggle) [[ "$(mode)" == 100 ]] && set_mode 80 || set_mode 100 ;;
-    status) describe "$(mode)" ;;
-    watch)
-        # Una sola instancia
-        exec 9>"${XDG_RUNTIME_DIR:-/tmp}/battery-conservation.lock"
-        flock -n 9 || exit 0
-        while :; do apply || true; sleep 60; done ;;
-    *) echo "uso: battery-conservation [100|80|60|toggle|status|watch]" >&2; exit 1 ;;
+    100|off|0) new=0 ;;
+    60|on|1)   new=1 ;;
+    toggle)    new=$(( 1 - cur )) ;;
+    status)    describe "$cur"; exit 0 ;;
+    *) echo "uso: battery-conservation [100|60|toggle|status]" >&2; exit 1 ;;
 esac
+[[ $new == "$cur" ]] || echo "$new" > "$f" 2>/dev/null || { echo "Sin permiso para $f (¿falta el servicio battery-conservation-default?)" >&2; exit 1; }
+msg="Batería: $(describe "$new" | cut -d' ' -f2-)"
+echo "$msg"
+command -v notify-send >/dev/null && notify-send -a "Batería" -h string:x-canonical-private-synchronous:batcons "$msg" || true

@@ -6,7 +6,7 @@ import QtQuick.Layouts
 
 StyledPopup {
     id: root
-    property string batteryMode: "100" // propio: 100 / 80 / 60
+    property string batteryMode: "100" // propio: 100 (Standard) / 60 (Long_Life)
     
     ColumnLayout {
         id: columnLayout
@@ -77,7 +77,7 @@ StyledPopup {
         }
         StyledText {
             Layout.alignment: Qt.AlignHCenter
-            text: "Toca la batería: 100 % ↔ 80 %"
+            text: "Toca la batería: 100 % ↔ 60 %"
             font.pixelSize: Appearance.font.pixelSize.smaller
             color: Appearance.colors.colSubtext
         }
