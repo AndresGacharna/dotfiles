@@ -390,7 +390,7 @@ Singleton {
             (baseBarHeight + root.sizes.hyprlandGapsOut * 2) : baseBarHeight
         property real barCenterSideModuleWidth: Config.options?.bar.verbose ? (compact ? 280 : 360) : 140 // propio: más angosto en compacto
         property real barCenterSideModuleWidthShortened: 280
-        property real barCenterSideModuleWidthHellaShortened: 190
+        property real barCenterSideModuleWidthHellaShortened: 170 // propio: 190 -> 170 para pantalla vertical
         property real barShortenScreenWidthThreshold: 1200 // Shorten if screen width is at most this value
         property real barHellaShortenScreenWidthThreshold: 1000 // Shorten even more...
         property real elevationMargin: 10
@@ -404,9 +404,10 @@ Singleton {
         property real searchWidthCollapsed: 210
         property real searchWidth: 360
         // --- Propio (~/dotfiles): modo compacto para pantallas bajas (p. ej. laptop 1366x768) ---
-        // Se activa solo si la pantalla mide menos de 900 px de alto; en monitores grandes todo queda igual.
-        readonly property real screenHeight: Quickshell.screens[0]?.height ?? 1080
-        readonly property bool compact: screenHeight < 900
+        // Se activa si el lado más corto de la pantalla mide menos de 900 px; en monitores grandes todo queda igual.
+        // Lado más corto: así también funciona con la pantalla girada (vertical)
+        readonly property real screenShortSide: Math.min(Quickshell.screens[0]?.width ?? 1920, Quickshell.screens[0]?.height ?? 1080)
+        readonly property bool compact: screenShortSide < 900
         property real sidebarWidth: compact ? 400 : 460
         property real sidebarBottomGroupHeight: compact ? 312 : 350
         property real calendarDaySize: compact ? 32 : 38

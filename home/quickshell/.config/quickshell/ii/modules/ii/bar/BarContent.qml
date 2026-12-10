@@ -285,6 +285,7 @@ Item { // Bar content region
                         }
                     }
                     HyprlandXkbIndicator {
+                        visible: root.useShortenedForm < 2 // propio: en vertical no cabe (el OSK muestra US/LA)
                         Layout.alignment: Qt.AlignVCenter
                         Layout.rightMargin: indicatorsRowLayout.realSpacing
                         color: rightSidebarButton.colText
