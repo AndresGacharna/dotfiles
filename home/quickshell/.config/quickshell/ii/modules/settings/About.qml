@@ -78,28 +78,30 @@ ContentPage {
         }
 
     }
+    // --- Propio (~/dotfiles): créditos propios + crédito a end-4 ---
     ContentSection {
         icon: "folder_managed"
-        title: Translation.tr("Dotfiles")
+        title: "Dotfiles"
 
         RowLayout {
             Layout.alignment: Qt.AlignHCenter
             spacing: 20
             Layout.topMargin: 10
             Layout.bottomMargin: 10
-            IconImage {
-                implicitSize: 80
-                source: Quickshell.iconPath("illogical-impulse")
+            Image {
+                sourceSize.width: 80
+                sourceSize.height: 80
+                source: `${Directories.home}/.config/fastfetch/logos/aetha.png`
+                fillMode: Image.PreserveAspectFit
             }
             ColumnLayout {
                 Layout.alignment: Qt.AlignVCenter
-                // spacing: 10
                 StyledText {
-                    text: Translation.tr("illogical-impulse")
+                    text: "dotfiles · AndresGacharna"
                     font.pixelSize: Appearance.font.pixelSize.title
                 }
                 StyledText {
-                    text: "https://github.com/end-4/dots-hyprland"
+                    text: "https://github.com/AndresGacharna/dotfiles"
                     font.pixelSize: Appearance.font.pixelSize.normal
                     textFormat: Text.MarkdownText
                     onLinkActivated: (link) => {
@@ -116,35 +118,48 @@ ContentPage {
 
             RippleButtonWithIcon {
                 materialIcon: "auto_stories"
-                mainText: Translation.tr("Documentation")
-                onClicked: {
-                    Qt.openUrlExternally("https://end-4.github.io/dots-hyprland-wiki/en/ii-qs/02usage/")
-                }
+                mainText: "Documentación"
+                onClicked: Qt.openUrlExternally("https://github.com/AndresGacharna/dotfiles#readme")
             }
             RippleButtonWithIcon {
                 materialIcon: "adjust"
                 materialIconFill: false
-                mainText: Translation.tr("Issues")
-                onClicked: {
-                    Qt.openUrlExternally("https://github.com/end-4/dots-hyprland/issues")
-                }
+                mainText: "Issues"
+                onClicked: Qt.openUrlExternally("https://github.com/AndresGacharna/dotfiles/issues")
             }
             RippleButtonWithIcon {
-                materialIcon: "forum"
-                mainText: Translation.tr("Discussions")
-                onClicked: {
-                    Qt.openUrlExternally("https://github.com/end-4/dots-hyprland/discussions")
-                }
+                materialIcon: "history"
+                mainText: "De dónde sale cada cosa"
+                onClicked: Qt.openUrlExternally("https://github.com/AndresGacharna/dotfiles/blob/main/UPSTREAM.md")
+            }
+        }
+    }
+
+    ContentSection {
+        icon: "handshake"
+        title: "Basado en"
+
+        StyledText {
+            Layout.fillWidth: true
+            wrapMode: Text.Wrap
+            text: "Esta configuración parte de **illogical-impulse**, de end-4 (dots-hyprland, licencia GPL-3.0): Quickshell, Hyprland y matugen. Gracias a end-4 y a sus colaboradores."
+            textFormat: Text.MarkdownText
+            font.pixelSize: Appearance.font.pixelSize.normal
+            color: Appearance.colors.colOnLayer1
+        }
+        Flow {
+            Layout.fillWidth: true
+            spacing: 5
+            RippleButtonWithIcon {
+                materialIcon: "code"
+                mainText: "end-4/dots-hyprland"
+                onClicked: Qt.openUrlExternally("https://github.com/end-4/dots-hyprland")
             }
             RippleButtonWithIcon {
                 materialIcon: "favorite"
-                mainText: Translation.tr("Donate")
-                onClicked: {
-                    Qt.openUrlExternally("https://github.com/sponsors/end-4")
-                }
+                mainText: "Apoyar a end-4"
+                onClicked: Qt.openUrlExternally("https://github.com/sponsors/end-4")
             }
-
-            
         }
     }
 }

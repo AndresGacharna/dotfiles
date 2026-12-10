@@ -199,13 +199,11 @@ MouseArea {
                                 name: "Wallpapers",
                                 path: `${Directories.pictures}/Wallpapers`
                             },
-                            ...(Config.options.policies.weeb === 1 ? [
-                                    {
-                                        icon: "favorite",
-                                        name: "Homework",
-                                        path: `${Directories.pictures}/homework`
-                                    }
-                                ] : []),]
+                            { // propio: fondos Catppuccin
+                                icon: "palette",
+                                name: "Catppuccin",
+                                path: `${Directories.pictures}/Wallpapers/catppuccin`
+                            },]
                         delegate: RippleButton {
                             id: quickDirButton
                             required property var modelData
