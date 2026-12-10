@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # theme — cambia el tema de todo el escritorio.
-#   theme catppuccin   Catppuccin Macchiato lila (como windows-dotfiles)
-#   theme aetha        colores de marca AETHA (#FF134C)
+#   theme catppuccin   Catppuccin Macchiato lila, hex exactos de windows-dotfiles
+#   theme aetha        colores de marca AETHA (#FF134C), hex exactos
 #   theme material     colores generados del fondo de pantalla (lo de end-4)
 #   theme menu         selector con fuzzel        theme   → muestra el actual
-# Es liviano: solo reescribe archivos y corre switchwall.sh una vez; no deja procesos.
+# Liviano: los temas fijos no corren matugen; solo reescriben archivos. No deja procesos.
 set -euo pipefail
 
 THEMES=(catppuccin aetha material)
+DOT="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)"   # raíz de ~/dotfiles
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles"
 CFG="$HOME/.config/illogical-impulse/config.json"
 SWITCHWALL="$HOME/.config/quickshell/ii/scripts/colors/switchwall.sh"
@@ -25,21 +26,29 @@ if [[ "$name" == menu ]]; then
 fi
 
 case "$name" in
-    catppuccin) accent="#c6a0f6"; scheme="scheme-tonal-spot"; term=false; kitty_theme="$KITTY/themes/catppuccin.conf"; logo=aetha-lila.txt ;;
-    aetha)      accent="#ff134c"; scheme="scheme-fidelity";   term=false; kitty_theme="$KITTY/themes/aetha.conf";      logo=aetha-red.txt ;;
-    material)   accent="";        scheme="auto";              term=true;  kitty_theme="$MATUGEN_KITTY";               logo=aetha-lila.txt ;;
+    catppuccin) accent="#c6a0f6"; fixed=true;  kitty_theme="$KITTY/themes/catppuccin.conf"; logo=aetha-lila.txt ;;
+    aetha)      accent="#ff134c"; fixed=true;  kitty_theme="$KITTY/themes/aetha.conf";      logo=aetha-red.txt ;;
+    material)   accent="";        fixed=false; kitty_theme="$MATUGEN_KITTY";               logo=aetha-lila.txt ;;
     *) echo "tema desconocido: $name (opciones: ${THEMES[*]})" >&2; exit 1 ;;
 esac
 
-# 1. Quickshell ii: color base + si la terminal sigue al fondo de pantalla
+# 1. Quickshell ii. Temas fijos: apagar matugen (enableAppsAndShell=false), así cambiar
+#    el fondo no pisa los colores. material: matugen genera todo desde el fondo.
+gen=$([[ $fixed == true ]] && echo false || echo true)
 tmp=$(mktemp "$CFG.XXXX")
-jq --indent 4 --arg a "$accent" --arg s "$scheme" --argjson t "$term" \
-   '.appearance.palette.accentColor=$a | .appearance.palette.type=$s | .appearance.wallpaperTheming.enableTerminal=$t' \
+jq --indent 4 --arg a "$accent" --argjson g "$gen" \
+   '.appearance.palette.accentColor=$a | .appearance.palette.type="auto"
+    | .appearance.wallpaperTheming.enableAppsAndShell=$g
+    | .appearance.wallpaperTheming.enableQtApps=$g
+    | .appearance.wallpaperTheming.enableTerminal=$g' \
    "$CFG" > "$tmp" && mv "$tmp" "$CFG"
 
-# 2. Regenerar colores (Quickshell, Hyprland, hyprlock, GTK, fuzzel) sin cambiar el fondo.
-#    Solo dentro de Hyprland; fuera de la sesión se aplicará al próximo cambio de fondo.
-if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" && -x "$SWITCHWALL" ]]; then
+# 2. Colores de Quickshell, Hyprland, hyprlock, GTK y fuzzel
+if [[ $fixed == true ]]; then
+    # Paleta exacta: las plantillas de matugen rellenas con los hex del tema (sin matugen)
+    python3 -I "$DOT/themes/render.py" "$DOT/themes/$name.json"
+    [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]] && hyprctl reload >/dev/null || true
+elif [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" && -x "$SWITCHWALL" ]]; then
     "$SWITCHWALL" --noswitch >/dev/null 2>&1 || echo "aviso: switchwall.sh falló" >&2
 fi
 

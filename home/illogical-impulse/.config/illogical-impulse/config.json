@@ -46,27 +46,27 @@
         "fakeScreenRounding": 0,
         "fonts": {
             "expressive": "Space Grotesk",
-            "iconNerd": "JetBrains Mono NF",
+            "iconNerd": "FiraCode Nerd Font",
             "main": "Google Sans Flex",
-            "monospace": "JetBrains Mono NF",
+            "monospace": "FiraCode Nerd Font",
             "numbers": "Google Sans Flex",
             "reading": "Readex Pro",
             "title": "Google Sans Flex"
         },
         "palette": {
-            "accentColor": "",
+            "accentColor": "#c6a0f6",
             "type": "auto"
         },
         "transparency": {
-            "automatic": true,
+            "automatic": false,
             "backgroundTransparency": 0.11,
             "contentTransparency": 0.57,
-            "enable": true
+            "enable": false
         },
         "wallpaperTheming": {
-            "enableAppsAndShell": true,
-            "enableQtApps": true,
-            "enableTerminal": true,
+            "enableAppsAndShell": false,
+            "enableQtApps": false,
+            "enableTerminal": false,
             "terminalGenerationProps": {
                 "forceDarkMode": false,
                 "harmonizeThreshold": 100,
@@ -97,8 +97,8 @@
         "hideWhenFullscreen": true,
         "parallax": {
             "autoVertical": false,
-            "enableSidebar": true,
-            "enableWorkspace": true,
+            "enableSidebar": false,
+            "enableWorkspace": false,
             "vertical": false,
             "widgetsFactor": 1.2,
             "workspaceZoom": 1.07
@@ -123,7 +123,7 @@
                 },
                 "digital": {
                     "adaptiveAlignment": true,
-                    "animateChange": true,
+                    "animateChange": false,
                     "font": {
                         "family": "Google Sans Flex",
                         "roundness": 0,

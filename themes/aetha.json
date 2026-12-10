@@ -1,0 +1,7 @@
+{
+  "_fuente": "AETHA: rojo de marca #FF134C (logos/aetha.png)",
+  "crust": "#0f0b10", "mantle": "#130f14", "base": "#171218",
+  "surface0": "#221b23", "surface1": "#2e252f", "surface2": "#3d3240",
+  "overlay": "#7d6b74", "subtext": "#d9cbd2", "text": "#f4e9ee",
+  "primary": "#ff134c", "secondary": "#ff8aa6", "tertiary": "#ffb35c", "error": "#ff5c5c"
+}

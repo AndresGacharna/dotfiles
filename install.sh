@@ -44,6 +44,6 @@ seed .config/fuzzel/fuzzel_theme.ini    fuzzel_theme.ini
 for f in monitors.conf workspaces.conf; do [[ -e "$BACKUP/.config/hypr/$f" && ! -e "$HOME/.config/hypr/$f" ]] && cp "$BACKUP/.config/hypr/$f" "$HOME/.config/hypr/$f"; done
 [[ -e "$BACKUP/.config/fish/fish_variables" && ! -e "$HOME/.config/fish/fish_variables" ]] && cp "$BACKUP/.config/fish/fish_variables" "$HOME/.config/fish/"
 
-# Tema: el último usado, o material (colores del fondo) la primera vez
-"$HOME/.local/bin/theme" "$(cat "${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/theme" 2>/dev/null || echo material)"
+# Tema: el último usado, o catppuccin la primera vez
+"$HOME/.local/bin/theme" "$(cat "${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/theme" 2>/dev/null || echo catppuccin)"
 echo "Listo. Respaldo (si hubo): $BACKUP"

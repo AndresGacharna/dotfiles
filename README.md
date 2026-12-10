@@ -10,9 +10,11 @@ Tres temas para todo el escritorio (barra, Hyprland, pantalla de bloqueo, GTK, k
 
 | Tema | Colores |
 |---|---|
-| `catppuccin` | Catppuccin Macchiato lila, igual que la terminal de Windows |
-| `aetha` | Colores de marca AETHA (rojo `#FF134C`) |
-| `material` | Generados del fondo de pantalla (lo original de end-4) |
+| `catppuccin` (por defecto) | Catppuccin Macchiato lila: los hex exactos de la terminal de Windows |
+| `aetha` | Colores de marca AETHA (rojo `#FF134C`), hex exactos |
+| `material` | Generados del fondo de pantalla con matugen (lo original de end-4) |
+
+Los temas fijos viven en `themes/*.json` (13 colores base). `themes/render.py` rellena las plantillas de matugen con esos colores, sin generar nada del fondo, y deriva los roles Material 3 que usa Quickshell. Para crear otro tema, copia un `.json` y agrégalo al `case` de `theme`.
 
 ```sh
 theme aetha        # cambiar
@@ -20,6 +22,16 @@ theme              # ver el actual
 ```
 
 O con **Super + Alt + T** (selector en fuzzel). Es liviano: no deja nada corriendo, solo reescribe la config y recarga.
+
+## Ligero
+
+Pensado para un Ryzen 3 3200U con 6 GB de RAM:
+
+- Hyprland sin blur ni sombras (`hypr/custom/general.lua`).
+- Quickshell sin transparencias ni parallax del fondo.
+- En los temas fijos no corre matugen ni `kde-material-you-colors`, ni al cambiar el fondo.
+
+Fuente: **FiraCode Nerd Font** en la terminal y el texto monoespaciado, igual que en Windows. La interfaz sigue con Google Sans Flex.
 
 ## Qué trae
 

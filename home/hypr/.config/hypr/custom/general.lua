@@ -8,11 +8,10 @@ hl.config({
     }
 })
 
--- Shadow (Hyprland limita render_power a 1-4; el 10 por defecto equivale a 4)
+-- Ligero (Ryzen 3 3200U / Vega 3): sin blur ni sombras, que son lo que más GPU gasta
 hl.config({
     decoration = {
-        shadow = {
-            render_power = 4
-        }
+        blur = { enabled = false },
+        shadow = { enabled = false },
     }
 })

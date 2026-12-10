@@ -1,0 +1,7 @@
+{
+  "_fuente": "windows-dotfiles: windows-terminal/settings.json + powershell/catppuccin-lila.omp.json (Catppuccin Macchiato)",
+  "crust": "#181926", "mantle": "#1e2030", "base": "#24273a",
+  "surface0": "#363a4f", "surface1": "#494d64", "surface2": "#5b6078",
+  "overlay": "#6e738d", "subtext": "#b8c0e0", "text": "#cad3f5",
+  "primary": "#c6a0f6", "secondary": "#b7bdf8", "tertiary": "#f5bde6", "error": "#ed8796"
+}
