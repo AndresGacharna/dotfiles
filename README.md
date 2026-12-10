@@ -39,6 +39,7 @@ Pensado para un Ryzen 3 3200U con 6 GB de RAM:
 
 - Hyprland con blur ligero: `xray` (solo difumina el fondo y lo cachea), 2 pasadas, sin sombras (`hypr/custom/general.lua`).
 - Quickshell con transparencias, pero sin parallax del fondo.
+- **Modo compacto automático**: en pantallas de menos de 900 px de alto, la barra lateral derecha es más angosta (400 px) y el calendario más chico, para que quepan las notificaciones. En monitores grandes se ve como el original.
 - En los temas fijos no corre matugen ni `kde-material-you-colors`, ni al cambiar el fondo.
 
 Fuente: **FiraCode Nerd Font** en la terminal y el texto monoespaciado, igual que en Windows. La interfaz sigue con Google Sans Flex.

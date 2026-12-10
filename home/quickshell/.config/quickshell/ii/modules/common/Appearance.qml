@@ -403,7 +403,14 @@ Singleton {
         property real osdWidth: 180
         property real searchWidthCollapsed: 210
         property real searchWidth: 360
-        property real sidebarWidth: 460
+        // --- Propio (~/dotfiles): modo compacto para pantallas bajas (p. ej. laptop 1366x768) ---
+        // Se activa solo si la pantalla mide menos de 900 px de alto; en monitores grandes todo queda igual.
+        readonly property real screenHeight: Quickshell.screens[0]?.height ?? 1080
+        readonly property bool compact: screenHeight < 900
+        property real sidebarWidth: compact ? 400 : 460
+        property real sidebarBottomGroupHeight: compact ? 312 : 350
+        property real calendarDaySize: compact ? 32 : 38
+        property real placeholderIconSize: compact ? 40 : 56
         property real sidebarWidthExtended: 750
         property real baseVerticalBarWidth: 46
         property real verticalBarWidth: Config.options.bar.cornerStyle === 1 ? 

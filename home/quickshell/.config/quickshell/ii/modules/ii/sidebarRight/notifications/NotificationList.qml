@@ -37,6 +37,7 @@ Item {
         description: Translation.tr("Nothing")
         shape: MaterialShape.Shape.Ghostish
         descriptionHorizontalAlignment: Text.AlignHCenter
+        reservedBottom: statusRow.height
     }
 
     ButtonGroup {

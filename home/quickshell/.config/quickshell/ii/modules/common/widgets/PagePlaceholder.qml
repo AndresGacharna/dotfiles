@@ -7,6 +7,7 @@ Item {
     id: root
 
     property bool shown: true
+    property real reservedBottom: 0 // propio: espacio ocupado abajo (p. ej. barra de estado)
     property alias icon: shapeWidget.text
     property alias title: widgetNameText.text
     property alias description: widgetDescriptionText.text
@@ -18,7 +19,7 @@ Item {
     anchors {
         fill: parent
         topMargin: -30 * (1 - opacity)
-        bottomMargin: 30 * (1 - opacity)
+        bottomMargin: root.reservedBottom + 30 * (1 - opacity)
     }
 
     Behavior on opacity {
@@ -33,7 +34,8 @@ Item {
             id: shapeWidget
             Layout.alignment: Qt.AlignHCenter
             padding: 12
-            iconSize: 56
+            iconSize: Appearance.sizes.placeholderIconSize
+            visible: root.height > implicitHeight + 50 // propio: si no cabe, solo el texto
             rotation: -30 * (1 - root.opacity)
         }
         StyledText {
