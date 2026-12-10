@@ -33,7 +33,7 @@ esac
 
 # 1. Quickshell ii: color base + si la terminal sigue al fondo de pantalla
 tmp=$(mktemp "$CFG.XXXX")
-jq --arg a "$accent" --arg s "$scheme" --argjson t "$term" \
+jq --indent 4 --arg a "$accent" --arg s "$scheme" --argjson t "$term" \
    '.appearance.palette.accentColor=$a | .appearance.palette.type=$s | .appearance.wallpaperTheming.enableTerminal=$t' \
    "$CFG" > "$tmp" && mv "$tmp" "$CFG"
 

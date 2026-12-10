@@ -3,7 +3,7 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 add_newline = false
-palette = "catppuccin"
+palette = "material"
 
 format = """
 [](fg:mauve)$os$username[](fg:mauve bg:lavender)$directory[](fg:lavender bg:blue)$git_branch$git_status[](fg:blue)

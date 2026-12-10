@@ -54,7 +54,7 @@
             "title": "Google Sans Flex"
         },
         "palette": {
-            "accentColor": "#c6a0f6",
+            "accentColor": "",
             "type": "auto"
         },
         "transparency": {
@@ -66,7 +66,7 @@
         "wallpaperTheming": {
             "enableAppsAndShell": true,
             "enableQtApps": true,
-            "enableTerminal": false,
+            "enableTerminal": true,
             "terminalGenerationProps": {
                 "forceDarkMode": false,
                 "harmonizeThreshold": 100,
