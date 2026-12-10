@@ -15,18 +15,19 @@ MouseArea {
     readonly property real percentage: Battery.percentage
     readonly property bool isLow: percentage <= Config.options.battery.low / 100
 
-    implicitWidth: batteryProgress.implicitWidth
+    implicitWidth: batteryProgress.implicitWidth + (root.conservation ? shieldIcon.implicitWidth + 3 : 0)
     implicitHeight: Appearance.sizes.barHeight
 
     hoverEnabled: !Config.options.bar.tooltips.clickToShow
 
-    // --- Propio: modo conservación de Lenovo (tope ~60 %). Tocar la batería lo alterna. ---
-    property bool conservation: false
+    // --- Propio: tope de carga (100 / 80 / 60, ver battery-conservation). Tocar alterna 100 <-> 80. ---
+    property string batteryMode: "100"
+    readonly property bool conservation: batteryMode !== "100"
     readonly property string conservationCmd: `${Directories.home.replace("file://", "")}/.local/bin/battery-conservation`
     Process {
         id: conservationRead
         command: [root.conservationCmd, "status"]
-        stdout: StdioCollector { onStreamFinished: root.conservation = text.startsWith("activa") }
+        stdout: StdioCollector { onStreamFinished: root.batteryMode = text.trim().split(" ")[0] || "100" }
     }
     Timer { // sysfs no avisa cambios: se relee cada 30 s y justo después de tocar
         id: conservationTimer
@@ -35,13 +36,25 @@ MouseArea {
     }
     onClicked: {
         Quickshell.execDetached([root.conservationCmd, "toggle"]);
-        root.conservation = !root.conservation;
+        root.batteryMode = root.batteryMode === "100" ? "80" : "100";
         conservationTimer.restart();
+    }
+
+    MaterialSymbol { // propio: escudo afuera, a la izquierda = conservación activa
+        id: shieldIcon
+        visible: root.conservation
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
+        fill: 1
+        text: "shield"
+        iconSize: Appearance.font.pixelSize.normal
+        color: Appearance.colors.colOnLayer1
     }
 
     ClippedProgressBar {
         id: batteryProgress
-        anchors.centerIn: parent
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
         value: percentage
         highlightColor: (isLow && !isCharging) ? Appearance.m3colors.m3error : Appearance.colors.colOnSecondaryContainer
 
@@ -58,15 +71,6 @@ MouseArea {
                 }
                 spacing: 0
 
-                MaterialSymbol { // propio: escudo = conservación activa
-                    Layout.alignment: Qt.AlignVCenter
-                    Layout.leftMargin: -2
-                    Layout.rightMargin: 0
-                    fill: 1
-                    text: "shield"
-                    iconSize: Appearance.font.pixelSize.smaller
-                    visible: root.conservation
-                }
                 MaterialSymbol {
                     id: boltIcon
                     Layout.alignment: Qt.AlignVCenter
@@ -89,6 +93,6 @@ MouseArea {
     BatteryPopup {
         id: batteryPopup
         hoverTarget: root
-        conservation: root.conservation
+        batteryMode: root.batteryMode
     }
 }

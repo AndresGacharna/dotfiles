@@ -22,3 +22,11 @@ hl.config({
         shadow = { enabled = false },
     }
 })
+
+-- Aviso "la aplicación no responde": por defecto salta tras 5 pings perdidos y en este
+-- equipo de 2 núcleos aparece en pausas cortas (recargas, tareas pesadas). 15 = solo cuelgues reales.
+hl.config({
+    misc = {
+        anr_missed_pings = 15
+    }
+})
