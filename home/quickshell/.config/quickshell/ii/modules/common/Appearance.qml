@@ -390,7 +390,7 @@ Singleton {
             (baseBarHeight + root.sizes.hyprlandGapsOut * 2) : baseBarHeight
         property real barCenterSideModuleWidth: Config.options?.bar.verbose ? (compact ? 280 : 360) : 140 // propio: más angosto en compacto
         property real barCenterSideModuleWidthShortened: 280
-        property real barCenterSideModuleWidthHellaShortened: 170 // propio: 190 -> 170 para pantalla vertical
+        property real barCenterSideModuleWidthHellaShortened: 150 // propio: 190 -> 150 para pantalla vertical
         property real barShortenScreenWidthThreshold: 1200 // Shorten if screen width is at most this value
         property real barHellaShortenScreenWidthThreshold: 1000 // Shorten even more...
         property real elevationMargin: 10

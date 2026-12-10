@@ -75,7 +75,7 @@ Viniendo de la instalación de end-4, una sola vez: `~/dotfiles/packages/migrate
 - El botón **US/LA** del teclado cambia el idioma (inglés ↔ latinoamericano con ñ) en todos los teclados a la vez (`kb-switch`). El teclado en pantalla dibuja las letras del idioma activo.
 - En pantallas bajas (modo compacto) las teclas miden 36 px y la barra de arriba 36 px, para que quepa todo.
 - Barra ajustada a 1366 px: 5 escritorios, solo los botones de captura y teclado, y los bloques del centro (música, recursos, reloj) más angostos.
-- **Pantalla vertical** (girada, `iio-hyprland`): el modo compacto mira el lado más corto, así que sigue activo; la barra oculta música, fecha e indicador de idioma para que nada se encime.
+- **Pantalla vertical** (girada, `iio-hyprland`): el modo compacto mira el lado más corto, así que sigue activo; la barra oculta música, fecha, swap e indicador de idioma para que nada se encime; la batería siempre se ve.
 
 ## Sistema (swap y batería)
 

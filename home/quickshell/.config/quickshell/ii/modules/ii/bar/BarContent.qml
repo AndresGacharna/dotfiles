@@ -115,6 +115,7 @@ Item { // Bar content region
 
             Resources {
                 alwaysShowAllResources: root.useShortenedForm === 2
+                hideSwap: root.useShortenedForm === 2
                 Layout.fillWidth: root.useShortenedForm === 2
             }
 
@@ -180,7 +181,7 @@ Item { // Bar content region
                 }
 
                 BatteryIndicator {
-                    visible: (root.useShortenedForm < 2 && Battery.available)
+                    visible: Battery.available // propio: siempre visible, también en vertical
                     Layout.alignment: Qt.AlignVCenter
                 }
             }
