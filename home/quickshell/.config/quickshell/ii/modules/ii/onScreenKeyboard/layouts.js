@@ -103,7 +103,9 @@ const byName = {
             ],
             [
                 { keytype: "modkey", label: "Ctrl", shape: "control", keycode: 29 },
-                // { label: "Super", shape: "normal", keycode: 125 }, // dangerous
+                // Propio: Super como modificador pegajoso (tocar = queda activo; tocar otra vez = se suelta).
+                // Al cerrar el teclado ii suelta todas las teclas (Ydotool.releaseAllKeys), así que no se traba.
+                { keytype: "modkey", label: "Super", shape: "normal", keycode: 125 },
                 { keytype: "modkey", label: "Alt", shape: "normal", keycode: 56 },
                 { keytype: "normal", label: "Space", shape: "space", keycode: 57 },
                 { keytype: "modkey", label: "Alt", shape: "normal", keycode: 100 },

@@ -8,7 +8,7 @@ import QtQuick.Layouts
 
 Item {
     id: root    
-    // Propio: + Latinoamericano (layouts.js: makeLatam)
+    // Propio: + Latinoamericano (layouts.js: makeLatam). Teclas: ver layouts.js (incluye Super)
     property var layouts: {
         const all = Object.assign({}, Layouts.byName);
         all["Latinoamericano"] = Layouts.makeLatam(Layouts.byName["English (US)"]);
