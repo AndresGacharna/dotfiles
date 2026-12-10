@@ -6,6 +6,7 @@ import QtQuick.Layouts
 
 StyledPopup {
     id: root
+    property bool conservation: false // propio
     
     ColumnLayout {
         id: columnLayout
@@ -67,6 +68,18 @@ StyledPopup {
             icon: "heart_check"
             label: Translation.tr("Health:")
             value: `${(Battery.health).toFixed(1)}%`
+        }
+
+        StyledPopupValueRow { // propio: modo conservación de Lenovo
+            icon: "shield"
+            label: "Conservación:"
+            value: root.conservation ? "activa (tope ~60 %)" : "apagada (100 %)"
+        }
+        StyledText {
+            Layout.alignment: Qt.AlignHCenter
+            text: "Toca la batería para cambiar"
+            font.pixelSize: Appearance.font.pixelSize.smaller
+            color: Appearance.colors.colSubtext
         }
     }
 }

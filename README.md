@@ -119,6 +119,8 @@ Viniendo de la instalación de end-4, una sola vez: `~/dotfiles/packages/migrate
 
 No necesitan sudo. Al arrancar el PC queda en **100 %** (servicio `battery-conservation-default`). TLP no toca este ajuste.
 
+**En la barra:** tocar la batería alterna el modo conservación; con conservación activa aparece un 🛡 junto al porcentaje. Desde la terminal: `battery-conservation [on|off|toggle|status]`.
+
 ## Guardar cambios
 
 Como son symlinks, edita tus archivos de siempre (`~/.config/...`) y luego:
