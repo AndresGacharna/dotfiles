@@ -73,6 +73,8 @@ Viniendo de la instalación de end-4, una sola vez: `~/dotfiles/packages/migrate
 ## Táctil
 
 - **Botón ⌨ en la barra** (o **Super + K**): abre el teclado en pantalla. El 📌 lo fija y las ventanas se acomodan encima.
+- Botón **🎤 dictado** del teclado: dictado por voz sin internet (nerd-dictation + Vosk en español), escribe donde esté el cursor. Una vez: `dictado setup` (~90 MB en `~/.local/share/dictado`). Desde la terminal: `dictado`.
+- Las teclas se iluminan, crecen un poco y hacen clic al tocarlas; el ancho del teclado se ajusta a la pantalla.
 - El botón **US/LA** del teclado cambia el idioma (inglés ↔ latinoamericano con ñ) en todos los teclados a la vez (`kb-switch`). El teclado en pantalla dibuja las letras del idioma activo.
 - En pantallas bajas (modo compacto) las teclas miden 36 px y la barra de arriba 36 px, para que quepa todo.
 - Barra ajustada a 1366 px: 5 escritorios, solo los botones de captura y teclado, y los bloques del centro (música, recursos, reloj) más angostos.
