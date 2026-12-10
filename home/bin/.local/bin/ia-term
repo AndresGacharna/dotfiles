@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ia-term — abre un agente de IA en una kitty flotante (clase ia-term).
+# ia-term — abre un agente de IA en una kitty (clase ia-term), en mosaico como Super + Enter.
 #   ia-term <claude|agy|opencode> [carpeta] [--continue]
 #   ia-term --dirs      lista carpetas de proyectos (para la pestaña Agentes de la barra lateral)
 set -euo pipefail

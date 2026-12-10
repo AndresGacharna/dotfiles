@@ -75,7 +75,7 @@ Item {
             StyledText {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
-                text: "Se abren en una terminal flotante, en la carpeta elegida."
+                text: "Se abren en una terminal, en la carpeta elegida."
                 font.pixelSize: Appearance.font.pixelSize.small
                 color: Appearance.colors.colSubtext
             }
