@@ -180,8 +180,7 @@
             "memoryWarningThreshold": 95,
             "swapWarningThreshold": 85
         },
-        "screenList": [
-        ],
+        "screenList": [],
         "showBackground": true,
         "tooltips": {
             "clickToShow": false
@@ -251,8 +250,7 @@
         "height": 60,
         "hoverRegionHeight": 2,
         "hoverToReveal": true,
-        "ignoredAppRegexes": [
-        ],
+        "ignoredAppRegexes": [],
         "monochromeIcons": true,
         "pinnedApps": [
             "org.kde.dolphin",
@@ -440,7 +438,7 @@
             "valueScroll": true,
             "visualize": false
         },
-        "keepRightSidebarLoaded": true,
+        "keepRightSidebarLoaded": false,
         "quickSliders": {
             "enable": false,
             "showBrightness": true,

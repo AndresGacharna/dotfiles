@@ -94,6 +94,31 @@ Viniendo de la instalación de end-4, una sola vez: `~/dotfiles/packages/migrate
 - La partición swap del disco queda de respaldo, con prioridad baja.
 - **TLP** (`etc/tlp.d/01-dotfiles.conf`): sin turbo en batería, ahorro en PCIe/Wi-Fi/USB/audio, y Bluetooth apagado en batería si no hay nada conectado. El umbral de carga lo sigue manejando el modo conservación de Lenovo.
 
+## Batería
+
+**Turbo del procesador** (Ryzen 3 3200U: 2.6 GHz normal, hasta 3.5 GHz con turbo):
+
+| | Con cargador | Con batería |
+|---|---|---|
+| Antes (sin gestor) | turbo | turbo (siempre, gastaba más que Windows) |
+| Windows (plan Equilibrado) | turbo | turbo moderado; al 20 % ahorro de batería |
+| Ahora (TLP) | turbo | **sin turbo** (máx. 2.6 GHz): más ahorro que Windows |
+
+- `sudo tlp ac`: rendimiento completo con batería por un rato (compilar, jugar).
+- `sudo tlp start`: vuelve al modo automático.
+- `tlp-stat -s`: estado.
+
+**Modo conservación de Lenovo** (cuida la salud de la batería limitando la carga a ~60 %). Scripts en `~/repos/myscripts/battery-conservation/`:
+
+| Comando | Qué hace |
+|---|---|
+| `toggle.sh on` | Carga solo hasta ~60 % (útil si pasas el día enchufado) |
+| `toggle.sh off` | Carga al 100 % (antes de salir sin cargador) |
+| `toggle.sh` | Alterna |
+| `toggle.sh status` | Muestra el estado |
+
+No necesitan sudo. Al arrancar el PC queda en **100 %** (servicio `battery-conservation-default`). TLP no toca este ajuste.
+
 ## Guardar cambios
 
 Como son symlinks, edita tus archivos de siempre (`~/.config/...`) y luego:
