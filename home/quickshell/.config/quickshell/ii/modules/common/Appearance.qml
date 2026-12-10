@@ -412,7 +412,11 @@ Singleton {
         property real sidebarBottomGroupHeight: compact ? 312 : 350
         property real calendarDaySize: compact ? 32 : 38
         property real placeholderIconSize: compact ? 40 : 56
-        property real oskKeySize: compact ? 36 : 45 // teclado en pantalla
+        property real oskKeySize: compact ? 36 : 45 // teclado en pantalla: alto de tecla
+        // Ancho de tecla según el ancho de pantalla: el teclado ocupa ~92 % (en horizontal se ensancha,
+        // en vertical sigue cabiendo). Entre 34 y 58 px.
+        readonly property real screenWidth: Quickshell.screens[0]?.width ?? 1920
+        property real oskKeyWidth: compact ? Math.max(34, Math.min(58, (screenWidth * 0.92 - 80) / 15 - 5)) : 45
         property real sidebarWidthExtended: 750
         property real baseVerticalBarWidth: 46
         property real verticalBarWidth: Config.options.bar.cornerStyle === 1 ? 

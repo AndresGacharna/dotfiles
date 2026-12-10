@@ -99,6 +99,35 @@ Scope { // Scope
                                 color: root.pinned ? Appearance.m3colors.m3onPrimary : Appearance.colors.colOnLayer0
                             }
                         }
+                        OskControlButton { // Propio: dictado por voz (~/.local/bin/dictado, sin internet)
+                            id: dictationButton
+                            property bool listening: false
+                            toggled: listening
+                            onClicked: () => {
+                                Quickshell.execDetached([`${Directories.home.replace("file://", "")}/.local/bin/dictado`]);
+                                listening = !listening;
+                            }
+                            contentItem: MaterialSymbol {
+                                text: dictationButton.listening ? "mic" : "mic_none"
+                                fill: dictationButton.listening ? 1 : 0
+                                horizontalAlignment: Text.AlignHCenter
+                                iconSize: Appearance.font.pixelSize.larger
+                                color: dictationButton.listening ? Appearance.m3colors.m3onPrimary : Appearance.colors.colOnLayer0
+                            }
+                            // Sincroniza el estado real (por si el dictado se detuvo solo)
+                            Process {
+                                id: dictationCheck
+                                command: ["pgrep", "-f", "nerd-dictation begin"]
+                                onExited: (code) => dictationButton.listening = (code === 0)
+                            }
+                            Timer {
+                                interval: 2000
+                                running: true
+                                repeat: true
+                                triggeredOnStart: true
+                                onTriggered: dictationCheck.running = true
+                            }
+                        }
                         OskControlButton { // Propio: cambiar idioma (us <-> latam) en todos los teclados
                             onClicked: () => Quickshell.execDetached([`${Directories.home.replace("file://", "")}/.local/bin/kb-switch`])
                             contentItem: StyledText {

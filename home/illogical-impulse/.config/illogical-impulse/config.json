@@ -143,8 +143,8 @@
                 "showOnlyWhenLocked": false,
                 "style": "digital",
                 "styleLocked": "digital",
-                "x": 60.12109375,
-                "y": 173.95703125
+                "x": 47.60546875,
+                "y": 181.5078125
             },
             "weather": {
                 "enable": false,
@@ -180,7 +180,8 @@
             "memoryWarningThreshold": 95,
             "swapWarningThreshold": 85
         },
-        "screenList": [],
+        "screenList": [
+        ],
         "showBackground": true,
         "tooltips": {
             "clickToShow": false
@@ -250,7 +251,8 @@
         "height": 60,
         "hoverRegionHeight": 2,
         "hoverToReveal": true,
-        "ignoredAppRegexes": [],
+        "ignoredAppRegexes": [
+        ],
         "monochromeIcons": true,
         "pinnedApps": [
             "org.kde.dolphin",

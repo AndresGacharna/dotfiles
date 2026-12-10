@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# dictado — dictado por voz sin internet (nerd-dictation + Vosk, español) que escribe donde esté el cursor.
+#   dictado            empieza o termina de dictar (lo usa el botón 🎤 del teclado en pantalla)
+#   dictado setup      instala todo en ~/.local/share/dictado (una vez; ~120 MB)
+#   dictado status     dice si está escuchando
+# Fuentes: https://github.com/ideasman42/nerd-dictation · https://alphacephei.com/vosk/models
+set -euo pipefail
+
+DIR="${XDG_DATA_HOME:-$HOME/.local/share}/dictado"
+VENV="$DIR/venv"
+ND="$DIR/nerd-dictation/nerd-dictation"
+MODEL="$DIR/model-es"
+MODEL_URL="https://alphacephei.com/vosk/models/vosk-model-small-es-0.42.zip"
+PIDFILE="${XDG_RUNTIME_DIR:-/tmp}/dictado.active"
+
+notify() { command -v notify-send >/dev/null && notify-send -a "Dictado" -h string:x-canonical-private-synchronous:dictado "$@" || true; }
+
+setup() {
+    mkdir -p "$DIR"
+    if [[ ! -x "$VENV/bin/python" ]]; then
+        echo "Creando entorno Python 3.12 (uv)…"
+        uv venv --python 3.12 "$VENV"
+    fi
+    uv pip install --python "$VENV/bin/python" --quiet vosk
+    if [[ ! -d "$DIR/nerd-dictation/.git" ]]; then
+        git clone --depth 1 https://github.com/ideasman42/nerd-dictation "$DIR/nerd-dictation"
+    else
+        git -C "$DIR/nerd-dictation" pull --ff-only --quiet
+    fi
+    if [[ ! -d "$MODEL" ]]; then
+        echo "Descargando modelo de español (~40 MB)…"
+        tmp=$(mktemp -d)
+        curl -fL --progress-bar -o "$tmp/model.zip" "$MODEL_URL"
+        (cd "$tmp" && unzip -q model.zip && rm model.zip)
+        mv "$tmp"/vosk-model-* "$MODEL"
+        rmdir "$tmp"
+    fi
+    echo "Listo: $DIR"
+}
+
+running() { pgrep -f "nerd-dictation begin" >/dev/null; }
+
+case "${1:-toggle}" in
+    setup) setup ;;
+    status) running && echo "escuchando" || echo "apagado" ;;
+    toggle)
+        [[ -d "$MODEL" && -x "$VENV/bin/python" ]] || { notify "Dictado no instalado" "Corre: dictado setup"; exit 1; }
+        if running; then
+            "$VENV/bin/python" "$ND" end
+            rm -f "$PIDFILE"
+            notify "Dictado detenido"
+        else
+            touch "$PIDFILE"
+            notify -t 2500 "🎤 Escuchando…" "Habla; toca 🎤 otra vez para terminar."
+            # Escribe con wtype (Wayland). Puntúa sola tras 2 s de silencio y pone mayúscula al inicio.
+            setsid -f "$VENV/bin/python" "$ND" begin \
+                --vosk-model-dir="$MODEL" \
+                --simulate-input-tool=WTYPE \
+                --punctuate-from-previous-timeout=2 \
+                --full-sentence \
+                >/dev/null 2>&1
+        fi
+        ;;
+    *) echo "uso: dictado [setup|status]" >&2; exit 1 ;;
+esac

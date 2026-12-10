@@ -289,6 +289,13 @@ switch() {
         enable_apps_shell=$(jq -r '.appearance.wallpaperTheming.enableAppsAndShell' "$SHELL_CONFIG_FILE")
         if [ "$enable_apps_shell" == "false" ]; then
             echo "App and shell theming disabled, skipping matugen and color generation"
+            # Propio (~/dotfiles): con un tema fijo (catppuccin/aetha) se repintan las plantillas
+            # con su paleta y el fondo nuevo (p. ej. el fondo difuminado de hyprlock).
+            dot_theme="$(cat "${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/theme" 2>/dev/null || true)"
+            dot_root="$(cd "$(dirname "$(readlink -f "$HOME/.local/bin/theme")")/../../../.." 2>/dev/null && pwd)"
+            if [[ -n "$dot_theme" && -f "$dot_root/themes/$dot_theme.json" ]]; then
+                python3 -I "$dot_root/themes/render.py" "$dot_root/themes/$dot_theme.json"
+            fi
             return
         fi
     fi

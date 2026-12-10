@@ -15,7 +15,7 @@ RippleButton {
     property bool isShift: Ydotool.shiftKeys.includes(keycode)
     property bool isBackspace: (key.toLowerCase() == "backspace")
     property bool isEnter: (key.toLowerCase() == "enter" || key.toLowerCase() == "return")
-    property real baseWidth: Appearance.sizes.oskKeySize
+    property real baseWidth: Appearance.sizes.oskKeyWidth
     property real baseHeight: Appearance.sizes.oskKeySize
     property var widthMultiplier: ({
         "normal": 1,
@@ -67,7 +67,17 @@ RippleButton {
         }
     }
 
+    // --- Propio: respuesta al tocar (color, tamaño y sonido vía la señal keyDown) ---
+    signal keyDown()
+    buttonColor: root.down && shape != "empty" ? Appearance.colors.colPrimary :
+        ColorUtils.transparentize(root.toggled ? (root.hovered ? colBackgroundToggledHover : colBackgroundToggled) :
+            (root.hovered ? colBackgroundHover : colBackground), root.enabled ? 0 : 1)
+    z: root.down ? 10 : 0
+    scale: root.down ? 1.12 : 1
+    Behavior on scale { NumberAnimation { duration: 70; easing.type: Easing.OutQuad } }
+
     downAction: () => {
+        root.keyDown();
         Ydotool.press(root.keycode);
         if (isShift && Ydotool.shiftMode == 0) Ydotool.shiftMode = 1;
     }
@@ -112,7 +122,7 @@ RippleButton {
             (isBackspace || isEnter) ? Appearance.font.pixelSize.huge :
             Appearance.font.pixelSize.large
         horizontalAlignment: Text.AlignHCenter
-        color: root.toggled ? Appearance.m3colors.m3onPrimary : Appearance.colors.colOnLayer1
+        color: (root.toggled || root.down) ? Appearance.m3colors.m3onPrimary : Appearance.colors.colOnLayer1
         text: root.isBackspace ? "backspace" : root.isEnter ? "subdirectory_arrow_left" :
             Ydotool.shiftMode == 2 ? (root.keyData.labelCaps || root.keyData.labelShift || root.keyData.label) :
             Ydotool.shiftMode == 1 ? (root.keyData.labelShift || root.keyData.label) : 

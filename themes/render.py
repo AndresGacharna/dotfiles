@@ -3,7 +3,8 @@
 
 Uso: python3 -I render.py <paleta.json>
 Lee ~/.config/matugen/config.toml, rellena cada plantilla con los roles Material 3
-derivados de la paleta y escribe en su output_path. Salta la plantilla del fondo ({{image}}).
+derivados de la paleta y escribe en su output_path. {{image}} se reemplaza por el fondo
+actual de Quickshell (background.wallpaperPath).
 """
 import json, os, re, sys, tomllib
 
@@ -52,11 +53,15 @@ def render(text, r):
 
 def main():
     p = json.load(open(sys.argv[1])); r = roles(p)
+    try:
+        ii = json.load(open(os.path.expanduser("~/.config/illogical-impulse/config.json")))
+        image = ii["background"]["wallpaperPath"]
+    except Exception:
+        image = ""
     cfg = tomllib.load(open(os.path.expanduser("~/.config/matugen/config.toml"), "rb"))
     for name, t in cfg.get("templates", {}).items():
         src = os.path.expanduser(t["input_path"]); dst = os.path.expanduser(t["output_path"])
-        text = open(src).read()
-        if "{{image}}" in text: continue
+        text = open(src).read().replace("{{image}}", image)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         tmp = dst + ".tmp"; open(tmp, "w").write(render(text, r)); os.replace(tmp, dst)
 

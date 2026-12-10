@@ -2,6 +2,8 @@ import qs.modules.common
 import qs.services
 import "layouts.js" as Layouts
 import QtQuick
+import QtMultimedia
+import Quickshell
 import QtQuick.Layouts
 
 Item {
@@ -18,6 +20,14 @@ Item {
         : (layouts.hasOwnProperty(Config.options?.osk.layout)) ? Config.options?.osk.layout
         : Layouts.defaultLayout
     property var currentLayout: layouts[activeLayoutName]
+
+    // Propio: clic suave al tocar una tecla (SoundEffect: baja latencia, un solo objeto para todas)
+    property bool keySound: true
+    SoundEffect {
+        id: clickSound
+        source: Quickshell.shellPath("assets/sounds/osk-click.wav")
+        volume: 0.6
+    }
 
     implicitWidth: keyRows.implicitWidth
     implicitHeight: keyRows.implicitHeight
@@ -41,6 +51,7 @@ Item {
                     delegate: OskKey { 
                         required property var modelData
                         keyData: modelData
+                        onKeyDown: if (root.keySound) clickSound.play()
                     }
                 }
             }
