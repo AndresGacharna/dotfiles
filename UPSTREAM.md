@@ -7,7 +7,7 @@ Wiki: <https://end-4.github.io/dots-hyprland-wiki/>
 
 | Aquí | Allá | Cambios |
 |---|---|---|
-| `home/quickshell/.config/quickshell/ii` | `dots/.config/quickshell/ii` | + pestaña propia `modules/ii/sidebarLeft/Agents.qml`; quitado el chat de IA (`AiChat.qml`, `aiChat/`) y `policies.ai = 0`; **modo compacto** para pantallas de menos de 900 px de alto (`Appearance.qml`: `sizes.compact`, usado en la barra lateral derecha, el calendario y `PagePlaceholder`) |
+| `home/quickshell/.config/quickshell/ii` | `dots/.config/quickshell/ii` | + pestaña propia `modules/ii/sidebarLeft/Agents.qml`; quitado el chat de IA (`AiChat.qml`, `aiChat/`, `policies.ai = 0`) y el módulo de anime (`Anime.qml`, `anime/`, `services/Booru*.qml`); **modo compacto** para pantallas de menos de 900 px de alto (`Appearance.qml`: `sizes.compact`, usado en la barra lateral derecha, el calendario y `PagePlaceholder`) |
 | `home/hypr/.config/hypr/hyprland`, `hyprland.lua`, `hyprlock*`, `hypridle.conf` | `dots/.config/hypr` | sin cambios |
 | `home/hypr/.config/hypr/custom` | `dots/.config/hypr/custom` | mis ajustes: teclado us/latam, sombras, Claude Code flotante, iio-hyprland, selector de tema |
 | `home/matugen`, `fuzzel`, `wlogout`, `kvantum`, `fontconfig`, `portal`, `kde-material-you-colors`, `flags` | `dots/.config/...` | sin cambios |

@@ -13,12 +13,9 @@ Item {
     property int sidebarPadding: 10
     anchors.fill: parent
     property bool translatorEnabled: Config.options.sidebar.translator.enable
-    property bool animeEnabled: Config.options.policies.weeb !== 0
-    property bool animeCloset: Config.options.policies.weeb === 2
     property var tabButtonList: [
         {"icon": "smart_toy", "name": "Agentes"}, // propio: ver Agents.qml
         ...(root.translatorEnabled ? [{"icon": "translate", "name": Translation.tr("Translator")}] : []),
-        ...((root.animeEnabled && !root.animeCloset) ? [{"icon": "bookmark_heart", "name": Translation.tr("Anime")}] : [])
     ]
     property int tabCount: swipeView.count
 
@@ -85,8 +82,6 @@ Item {
                 contentChildren: [
                     agents.createObject(),
                     ...(root.translatorEnabled ? [translator.createObject()] : []),
-                    ...((!root.translatorEnabled && root.animeCloset) ? [placeholder.createObject()] : []),
-                    ...(root.animeEnabled ? [anime.createObject()] : []),
                 ]
             }
         }
@@ -98,20 +93,6 @@ Item {
         Component {
             id: translator
             Translator {}
-        }
-        Component {
-            id: anime
-            Anime {}
-        }
-        Component {
-            id: placeholder
-            Item {
-                StyledText {
-                    anchors.centerIn: parent
-                    text: root.animeCloset ? Translation.tr("Nothing") : Translation.tr("Enjoy your empty sidebar...")
-                    color: Appearance.colors.colSubtext
-                }
-            }
         }
     }
 }
