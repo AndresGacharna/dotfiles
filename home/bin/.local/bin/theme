@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# theme — cambia el tema de todo el escritorio.
+#   theme catppuccin   Catppuccin Macchiato lila (como windows-dotfiles)
+#   theme aetha        colores de marca AETHA (#FF134C)
+#   theme material     colores generados del fondo de pantalla (lo de end-4)
+#   theme menu         selector con fuzzel        theme   → muestra el actual
+# Es liviano: solo reescribe archivos y corre switchwall.sh una vez; no deja procesos.
+set -euo pipefail
+
+THEMES=(catppuccin aetha material)
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles"
+CFG="$HOME/.config/illogical-impulse/config.json"
+SWITCHWALL="$HOME/.config/quickshell/ii/scripts/colors/switchwall.sh"
+KITTY="$HOME/.config/kitty"
+FASTFETCH="$HOME/.config/fastfetch"
+STARSHIP="$HOME/.config/starship.toml"
+MATUGEN_KITTY="$HOME/.local/state/quickshell/user/generated/terminal/kitty-theme.conf"
+
+current() { cat "$STATE_DIR/theme" 2>/dev/null || echo "?"; }
+
+name="${1:-}"
+if [[ -z "$name" ]]; then echo "tema actual: $(current)  (opciones: ${THEMES[*]} menu)"; exit 0; fi
+if [[ "$name" == menu ]]; then
+    name=$(printf '%s\n' "${THEMES[@]}" | fuzzel --dmenu --prompt "tema ($(current)) › ") || exit 0
+fi
+
+case "$name" in
+    catppuccin) accent="#c6a0f6"; scheme="scheme-tonal-spot"; term=false; kitty_theme="$KITTY/themes/catppuccin.conf"; logo=aetha-lila.txt ;;
+    aetha)      accent="#ff134c"; scheme="scheme-fidelity";   term=false; kitty_theme="$KITTY/themes/aetha.conf";      logo=aetha-red.txt ;;
+    material)   accent="";        scheme="auto";              term=true;  kitty_theme="$MATUGEN_KITTY";               logo=aetha-lila.txt ;;
+    *) echo "tema desconocido: $name (opciones: ${THEMES[*]})" >&2; exit 1 ;;
+esac
+
+# 1. Quickshell ii: color base + si la terminal sigue al fondo de pantalla
+tmp=$(mktemp "$CFG.XXXX")
+jq --arg a "$accent" --arg s "$scheme" --argjson t "$term" \
+   '.appearance.palette.accentColor=$a | .appearance.palette.type=$s | .appearance.wallpaperTheming.enableTerminal=$t' \
+   "$CFG" > "$tmp" && mv "$tmp" "$CFG"
+
+# 2. Regenerar colores (Quickshell, Hyprland, hyprlock, GTK, fuzzel) sin cambiar el fondo.
+#    Solo dentro de Hyprland; fuera de la sesión se aplicará al próximo cambio de fondo.
+if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" && -x "$SWITCHWALL" ]]; then
+    "$SWITCHWALL" --noswitch >/dev/null 2>&1 || echo "aviso: switchwall.sh falló" >&2
+fi
+
+# 3. kitty, starship y logo de fastfetch
+ln -sfn "$kitty_theme" "$KITTY/current-theme.conf"
+pkill -USR1 -x kitty 2>/dev/null || true
+sed -i --follow-symlinks "s/^palette = .*/palette = \"$name\"/" "$STARSHIP"
+ln -sfn "$FASTFETCH/$logo" "$FASTFETCH/logo.txt"
+
+mkdir -p "$STATE_DIR"; echo "$name" > "$STATE_DIR/theme"
+command -v notify-send >/dev/null && notify-send -a theme "Tema: $name" "Abre una terminal nueva para ver el prompt." || true
+echo "tema: $name"

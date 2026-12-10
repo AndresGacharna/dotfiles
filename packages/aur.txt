@@ -1,0 +1,2 @@
+# AUR (instalar con yay -S --needed)
+adw-gtk-theme-git breeze-plus darkly-bin gtksourceviewmm otf-space-grotesk qt6-avif-image-plugin ttf-material-symbols-variable-git ttf-readex-pro ttf-rubik-vf ttf-twemoji wlogout

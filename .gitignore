@@ -1,0 +1,19 @@
+# Generados en tiempo de ejecución (matugen, Quickshell, nwg-displays, fish)
+home/hypr/.config/hypr/hyprland/colors.lua
+home/hypr/.config/hypr/hyprlock/colors.conf
+home/hypr/.config/hypr/monitors.conf
+home/hypr/.config/hypr/workspaces.conf
+home/hypr/.config/hypr/monitors.lua
+home/hypr/.config/hypr/workspaces.lua
+home/hypr/.config/hypr/*.new
+home/hypr/.config/hypr/custom/scripts/__restore_video_wallpaper.sh
+home/fuzzel/.config/fuzzel/fuzzel_theme.ini
+home/kitty/.config/kitty/current-theme.conf
+home/fastfetch/.config/fastfetch/logo.txt
+home/fish/.config/fish/fish_variables
+home/illogical-impulse/.config/illogical-impulse/*.tmp
+home/illogical-impulse/.config/illogical-impulse/*.XXXX*
+home/illogical-impulse/.config/illogical-impulse/config.json.*
+home/illogical-impulse/.config/illogical-impulse/installed_*
+__pycache__/
+*.bak

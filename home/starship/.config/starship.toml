@@ -1,0 +1,104 @@
+# Prompt "catppuccin-lila": port de powershell/catppuccin-lila.omp.json (windows-dotfiles).
+# La paleta la cambia el comando `theme` (catppuccin | aetha | material).
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+palette = "catppuccin"
+
+format = """
+[](fg:mauve)$os$username[](fg:mauve bg:lavender)$directory[](fg:lavender bg:blue)$git_branch$git_status[](fg:blue)
+$character"""
+right_format = "$cmd_duration$time"
+
+[palettes.catppuccin]
+crust    = "#181926"
+base     = "#24273a"
+text     = "#cad3f5"
+overlay  = "#6e738d"
+mauve    = "#c6a0f6"
+pink     = "#f5bde6"
+lavender = "#b7bdf8"
+blue     = "#8aadf4"
+peach    = "#f5a97f"
+green    = "#a6da95"
+red      = "#ed8796"
+
+[palettes.aetha]
+crust    = "#0f0b10"
+base     = "#171218"
+text     = "#f4e9ee"
+overlay  = "#7d6b74"
+mauve    = "#ff134c"
+pink     = "#ff5c86"
+lavender = "#ff8aa6"
+blue     = "#c9a3b3"
+peach    = "#ffb35c"
+green    = "#7fe0a8"
+red      = "#ff134c"
+
+[palettes.material]
+crust    = "black"
+base     = "black"
+text     = "white"
+overlay  = "bright-black"
+mauve    = "purple"
+pink     = "bright-purple"
+lavender = "blue"
+blue     = "cyan"
+peach    = "yellow"
+green    = "green"
+red      = "red"
+
+[os]
+disabled = false
+style = "fg:crust bg:mauve"
+format = "[$symbol]($style)"
+[os.symbols]
+Arch = " "
+Linux = " "
+
+[username]
+show_always = true
+style_user = "fg:crust bg:mauve"
+style_root = "fg:crust bg:red"
+format = "[$user ]($style)"
+
+[directory]
+style = "fg:crust bg:lavender"
+format = "[  $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+home_symbol = ""
+[directory.substitutions]
+"/" = "  "
+
+[git_branch]
+symbol = ""
+style = "fg:crust bg:blue"
+format = "[ $symbol $branch]($style)"
+
+[git_status]
+style = "fg:crust bg:blue"
+format = "[( $staged$modified$untracked$stashed$ahead_behind) ]($style)"
+staged = " $count "
+modified = " $count "
+untracked = "?$count "
+stashed = " $count "
+ahead = "⇡$count"
+behind = "⇣$count"
+diverged = "⇕⇡$ahead_count⇣$behind_count"
+
+[cmd_duration]
+min_time = 500
+style = "fg:peach"
+format = "[ $duration ]($style)"
+
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "fg:overlay"
+format = "[ $time]($style)"
+
+[character]
+success_symbol = "[❯](fg:mauve)"
+error_symbol = "[❯](fg:red)"

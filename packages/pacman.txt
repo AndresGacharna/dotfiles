@@ -1,0 +1,17 @@
+# Repos oficiales de Arch. Origen: metapaquetes illogical-impulse-* de end-4 + extras propios.
+# --- Hyprland y sesión
+hyprland hyprsunset hypridle hyprlock hyprpicker wl-clipboard xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-hyprland xdg-desktop-portal-kde
+# --- Quickshell (dependencias para compilarlo y para ii)
+cpptrace jemalloc mesa libdrm libpipewire libxcb wayland qt6-base qt6-declarative qt6-5compat qt6-imageformats qt6-multimedia qt6-positioning qt6-quicktimeline qt6-sensors qt6-svg qt6-tools qt6-translations qt6-virtualkeyboard qt6-wayland kirigami kdialog syntax-highlighting
+# --- Audio, brillo, red, bluetooth
+cava pavucontrol-qt wireplumber pipewire-pulse libdbusmenu-gtk3 playerctl geoclue brightnessctl ddcutil bluedevil networkmanager plasma-nm upower
+# --- KDE mínimo (polkit, llavero, archivos)
+gnome-keyring polkit-kde-agent dolphin systemsettings breeze
+# --- Widgets y capturas
+fuzzel glib2 imagemagick songrec translate-shell libqalculate hyprshot slurp swappy tesseract tesseract-data-eng wf-recorder wtype ydotool cliphist
+# --- Python de ii y MicroTeX
+clang uv gtk4 libadwaita libsoup3 libportal-gtk4 gobject-introspection tinyxml2 gtkmm3 cairomm
+# --- Terminal y tema
+fish kitty starship eza fastfetch zoxide matugen fontconfig ttf-jetbrains-mono-nerd ttf-firacode-nerd
+# --- Utilidades
+stow jq go-yq bc curl wget ripgrep rsync cmake xdg-user-dirs
